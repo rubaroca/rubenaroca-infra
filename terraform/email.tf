@@ -4,5 +4,4 @@
 # traen a Terraform en la fase 4 (módulo email-baseline) sin exponerlo.
 resource "cloudflare_email_routing_dns" "this" {
   zone_id = module.zone.zone_id
-  name    = var.domain
 }
