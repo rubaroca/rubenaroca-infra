@@ -1,0 +1,38 @@
+# Apply tras el merge a main: plan con la identidad de lectura, tu aprobación en
+# el environment "prod" y apply del mismo plan con la identidad de escritura.
+name: terraform-apply
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "terraform/**"
+      - ".github/workflows/terraform-apply.yml"
+  workflow_dispatch:
+
+permissions: {}
+
+# Un único apply a la vez sobre el estado de la plataforma; nunca se cancela uno en curso.
+concurrency:
+  group: terraform-apply-prod
+  cancel-in-progress: false
+
+jobs:
+  terraform:
+    name: terraform
+    uses: rubaroca/infra-modules/.github/workflows/terraform-apply.yml@workflows/v0.1.0
+    permissions:
+      contents: read
+      id-token: write
+    with:
+      working-directory: terraform
+      environment: prod
+      save-plan: false
+      azure-client-id-plan: ${{ vars.AZURE_CLIENT_ID_PLAN }}
+      azure-client-id-apply: ${{ vars.AZURE_CLIENT_ID_APPLY }}
+      azure-tenant-id: ${{ vars.AZURE_TENANT_ID }}
+      azure-subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+    secrets:
+      cloudflare-api-token-plan: ${{ secrets.CLOUDFLARE_API_TOKEN_PLAN }}
+      cloudflare-api-token-apply: ${{ secrets.CLOUDFLARE_API_TOKEN_APPLY }}
+

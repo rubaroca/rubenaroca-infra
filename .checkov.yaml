@@ -1,0 +1,8 @@
+# Configuración de Checkov para el CI (workflow reutilizable de infra-modules).
+# Las excepciones no van aquí: se anotan en el propio recurso con
+# #checkov:skip=<ID>:<motivo>, para que cada una quede justificada junto al código.
+compact: true
+quiet: true
+framework:
+  - terraform
+skip-download: true

@@ -1,0 +1,5 @@
+# Finales de línea LF en el repo y en la copia de trabajo, también en Windows:
+# terraform fmt y los hooks de pre-commit los esperan así.
+* text=auto eol=lf
+*.png binary
+*.drawio binary

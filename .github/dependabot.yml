@@ -1,0 +1,16 @@
+version: 2
+updates:
+  # Acciones y workflows reutilizables (fijados por SHA o por tag).
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: ci
+  # Providers de Terraform (.terraform.lock.hcl y restricciones de versión).
+  - package-ecosystem: terraform
+    directory: /terraform
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: terraform
