@@ -8,6 +8,7 @@ Infraestructura de **rubenaroca.com** como código: zona de Cloudflare, TLS y DN
 - Sin sitio web: el dominio no publica A, AAAA ni CNAME. La web llega en la fase 4.
 - Correo solo de recepción con Cloudflare Email Routing, reenviado al buzón personal.
 - DMARC en `reject`: nadie puede enviar correo haciéndose pasar por el dominio.
+- CAA `;`: ninguna CA puede emitir certificados para el dominio mientras no haya web.
 
 ## Estructura
 

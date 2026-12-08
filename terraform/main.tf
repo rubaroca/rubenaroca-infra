@@ -17,7 +17,7 @@ module "zone" {
 # política anti suplantación. Cuando haya sitio (fase 4), sus registros se añaden aquí.
 module "dns" {
   #checkov:skip=CKV_TF_1:Módulo propio fijado por tag inmutable (ruleset de tags de infra-modules); un SHA no añade nada y rompería Dependabot.
-  source = "git::https://github.com/rubaroca/infra-modules.git//modules/cloudflare-dns?ref=cloudflare-dns/v0.1.1"
+  source = "git::https://github.com/rubaroca/infra-modules.git//modules/cloudflare-dns?ref=cloudflare-dns/v0.2.0"
 
   zone_id = module.zone.zone_id
 
@@ -30,6 +30,21 @@ module "dns" {
       type    = "TXT"
       content = "v=DMARC1; p=reject; adkim=s; aspf=s;"
       comment = "Dominio solo de recepción. Gestionado por Terraform."
+    }
+
+    # Sin web no hay certificados que emitir: ninguna CA puede emitir para el dominio.
+    # Cuando haya sitio (fase 4, hosting), se sustituye por las CA que use Cloudflare.
+    caa_issue = {
+      name    = var.domain
+      type    = "CAA"
+      caa     = { tag = "issue", value = ";" }
+      comment = "Sin web: nadie puede emitir certificados. Gestionado por Terraform."
+    }
+    caa_issuewild = {
+      name    = var.domain
+      type    = "CAA"
+      caa     = { tag = "issuewild", value = ";" }
+      comment = "Sin web: nadie puede emitir certificados. Gestionado por Terraform."
     }
   }
 }
